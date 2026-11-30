@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 
 type Column = { y: number; speed: number; len: number; glyphs: string[] };
@@ -6,10 +8,14 @@ const GLYPHS = '01{}[]()<>/*=+-;:$#&|!?.'.split('');
 const FONT = 14;
 const COL_W = FONT * 1.35;
 
+/** Geist Mono under the name next/font gave it (the --font-geist-mono variable). */
+const monoFamily = () =>
+  `${getComputedStyle(document.documentElement).getPropertyValue('--font-geist-mono').trim() || '"Geist Mono"'}, ui-monospace, monospace`;
+
 const rndGlyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
 
 /**
- * The code rain behind every page. There is one of it, mounted in App, so it
+ * The code rain behind every page. There is one of it, mounted in SiteShell, so it
  * keeps falling when you move between pages instead of starting over. It is a
  * fixed, viewport-sized layer that the page scrolls over.
  *
@@ -66,7 +72,7 @@ export function CodeRain({
       canvas.width = Math.max(1, Math.floor(w * dpr));
       canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.font = `${FONT}px "Geist Mono", ui-monospace, monospace`;
+      ctx.font = `${FONT}px ${monoFamily()}`;
       ctx.textBaseline = 'top';
       const count = Math.ceil(w / COL_W) + 1;
       if (cols.length > count) cols.length = count;
@@ -80,7 +86,7 @@ export function CodeRain({
     const still = new Map<number, { y: number; g: string }[]>();
     const paintStill = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.font = `${FONT}px "Geist Mono", ui-monospace, monospace`;
+      ctx.font = `${FONT}px ${monoFamily()}`;
       ctx.textBaseline = 'top';
       ctx.fillStyle = isDark() ? 'rgba(138,152,255,0.10)' : 'rgba(74,86,165,0.09)';
       for (let i = 0; i < cols.length; i++) {

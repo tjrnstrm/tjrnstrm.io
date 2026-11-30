@@ -1,11 +1,19 @@
-import type { MouseEvent } from 'react';
-import { flushSync } from 'react-dom';
-import { Link, useLocation, useNavigate, type LinkProps } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import type { ComponentProps, MouseEvent } from 'react';
+import { waitForPath } from '../../lib/navigation';
 import { playSound } from '../../lib/sound';
 
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> };
+  startViewTransition?: (update: () => Promise<void> | void) => {
+    ready: Promise<void>;
+    finished: Promise<void>;
+  };
 };
+
+type TransitionLinkProps = Omit<ComponentProps<typeof Link>, 'href'> & { to: string };
 
 /**
  * A Link that animates page changes with the View Transitions API: the old page
@@ -15,9 +23,9 @@ type ViewTransitionDocument = Document & {
  * modified clicks, reduced motion and browsers without the API all fall
  * through to a plain Link.
  */
-export function TransitionLink({ to, onClick, ...rest }: LinkProps & { to: string }) {
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
+export function TransitionLink({ to, onClick, ...rest }: TransitionLinkProps) {
+  const router = useRouter();
+  const pathname = usePathname();
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
@@ -39,10 +47,12 @@ export function TransitionLink({ to, onClick, ...rest }: LinkProps & { to: strin
     const direction = url.pathname === '/contact' ? 'vt-forward' : 'vt-back';
     root.classList.add(direction);
 
-    const transition = doc.startViewTransition(() => {
-      // Commit the new page before the browser takes the "after" snapshot,
-      // scroll included, otherwise it would capture the old scroll position.
-      flushSync(() => navigate(to));
+    const transition = doc.startViewTransition(async () => {
+      // The browser takes the "after" snapshot when this settles, so wait for
+      // the new page to commit, and scroll before it, otherwise the snapshot
+      // would capture the old scroll position.
+      router.push(to, { scroll: false });
+      await waitForPath(url.pathname);
       if (url.hash) {
         document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
       } else {
@@ -63,5 +73,5 @@ export function TransitionLink({ to, onClick, ...rest }: LinkProps & { to: strin
     }
   };
 
-  return <Link to={to} onClick={handleClick} {...rest} />;
+  return <Link href={to} onClick={handleClick} {...rest} />;
 }

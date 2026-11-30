@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&family=Sora:wght@200..400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -408,12 +407,13 @@ form > .reveal:nth-child(n + 3) {
 }
 
 @theme {
-  --font-display: 'Inter', sans-serif;
-  --font-heading: 'Geist', 'Inter', sans-serif;
+  /* The font variables are set on <html> by next/font (src/app/fonts.ts). */
+  --font-display: var(--font-inter), sans-serif;
+  --font-heading: var(--font-geist), var(--font-inter), sans-serif;
   /* Sora: the big type only (hero name, page headlines, question titles). Buttons,
      chips, the navbar and paragraphs stay Geist / Inter. */
-  --font-headline: 'Sora', 'Geist', 'Inter', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-headline: var(--font-sora), var(--font-geist), var(--font-inter), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', monospace;
   --breakpoint-xs: 430px;
   --breakpoint-laptop: 1080px;
   --breakpoint-desktop: 1440px;

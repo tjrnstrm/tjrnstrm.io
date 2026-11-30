@@ -3,18 +3,25 @@ import { useEffect, useState } from 'react';
 type Theme = 'dark' | 'light';
 
 /**
- * The colour theme. index.html resolves it before first paint (the saved choice,
+ * The colour theme. The root layout's inline script resolves it before first paint (the saved choice,
  * else the system preference) and sets the class; this starts from that class,
  * follows the system while there is no saved choice, and only saves a choice
  * when the visitor uses the toggle.
  */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() =>
-    document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+  // null when the page is rendered ahead of time, where there is no <html>
+  // class to read. Nothing renders `theme`, so the browser can start from the
+  // real value without a hydration mismatch.
+  const [theme, setTheme] = useState<Theme | null>(() =>
+    typeof document === 'undefined'
+      ? null
+      : document.documentElement.classList.contains('dark')
+        ? 'dark'
+        : 'light',
   );
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    if (theme) document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
   // Without a saved choice, follow the system when it changes (e.g. automatic
@@ -36,7 +43,9 @@ export function useTheme() {
 
   const toggleTheme = () => {
     document.documentElement.classList.add('theme-transitioning');
-    const next = theme === 'dark' ? 'light' : 'dark';
+    // read from the page rather than state, which is null for a moment on load
+    const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
     // only an explicit toggle is remembered; otherwise the system decides
     try {
       localStorage.setItem('theme-choice', next);

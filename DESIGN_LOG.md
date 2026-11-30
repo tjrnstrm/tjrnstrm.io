@@ -6,10 +6,13 @@ machines / chat sessions without re-deriving context.
 **Keep this updated with every design change.** New entries go at the bottom of
 the Changelog. The "Current state" section is always rewritten to match reality.
 
-- **Live dev:** `npm run dev` → http://localhost:5173/
-- **Stack:** Vite + React 19 + TypeScript + Tailwind v4, `react-icons`
+- **Live dev:** `npm run dev` → http://localhost:3000/
+- **Stack:** Next.js 16 (App Router, every page prerendered to static HTML) +
+  React 19 + TypeScript + Tailwind v4, `react-icons`
 - **Fonts:** Inter (body/UI, `--font-display`), Geist (headings, `--font-heading`),
-  Geist Mono (`--font-mono`) — all via Google Fonts `@import` in `src/index.css`
+  Geist Mono (`--font-mono`), Sora (`--font-headline`) — all through
+  `next/font` (`src/app/fonts.ts`), downloaded at build time and served from
+  the site itself
 - **Theme:** class-based dark mode (`.dark` on `<html>`). It follows the
   visitor's system preference (`prefers-color-scheme`), including live changes,
   until they use the toggle in the navbar; that choice is saved in
@@ -23,10 +26,16 @@ the Changelog. The "Current state" section is always rewritten to match reality.
 
 ### Code structure (since 2026-09-26)
 
-- `pages/` — one file per route (`Home`, `AboutPage`, `Contact`): page state and
-  layout only, assembled from components.
-- `components/layout/` — `Navbar` (picks `ContactNav` or `SiteNav`), `NavControls`
-  (theme toggle, sound toggle, back arrow), `Footer`, `ScrollManager`.
+- `app/` — Next.js routes: `layout.tsx` (html, metadata, theme script, fonts,
+  `SiteShell`), and a `page.tsx` per route (`/`, `about`, `portfolio`,
+  `contact`) that sets the page title and renders its view. `not-found.tsx`
+  sends unknown addresses home.
+- `views/` (was `pages/`, a name Next.js reserves) — one file per route
+  (`Home`, `AboutPage`, `PortfolioPage`, `Contact`): page state and layout
+  only, assembled from components. Only `Contact` is a client component.
+- `components/layout/` — `SiteShell` (code rain, navbar, theme, hover sounds;
+  stays mounted across pages), `Navbar` (picks `ContactNav` or `SiteNav`),
+  `NavControls` (theme toggle, sound toggle, back arrow), `Footer`.
 - `components/ui/` — shared pieces: `CtaPill`, `TransitionLink`, `CodeRain` (was
   `HeroBackground`), `Eyebrow`, `ExternalRow`, `RedArrow`.
 - `components/home/`, `about/`, `contact/` — per-page components. The brief's
@@ -37,8 +46,7 @@ the Changelog. The "Current state" section is always rewritten to match reality.
 - `lib/` — logic and shared class strings: `brief.ts` (Brief type, summary,
   mailto, validation), `sound.ts`, `type.ts` (`PAGE_HEADING`, `EYEBROW`,
   `PILL_FOCUS`).
-- `hooks/` — `useTheme`, `useScrolled`, `useNavHeight`, `useHeightVar`,
-  `useDocumentTitle`.
+- `hooks/` — `useTheme`, `useScrolled`, `useNavHeight`, `useHeightVar`.
 - The split was checked pixel for pixel: 20 page states (home, About, contact,
   contact with errors, the sent view; dark and light; desktop and mobile) were
   identical before and after.
@@ -47,7 +55,7 @@ the Changelog. The "Current state" section is always rewritten to match reality.
 
 - Centered, fills exactly one viewport (`h-full` inside a
   `calc(100dvh - var(--nav-h))` wrapper in `pages/Home.tsx`; `--nav-h` is
-  measured from the real navbar height in a `useLayoutEffect` in `App.tsx`).
+  measured from the real navbar height in a `useLayoutEffect` in `SiteShell`).
   Content is centred on the true viewport middle with
   `paddingBottom: var(--nav-h)`. There is no marquee under the hero any more;
   the code rain fades out at the bottom instead (see Hero background).
@@ -143,21 +151,21 @@ the Changelog. The "Current state" section is always rewritten to match reality.
   the document title), followed by the closing "Tell me what to build" band
   (`ContactCta`) and the footer. Its navbar still turns into a pill on scroll. Reached from the navbar's About link; `TransitionLink`
   gives it the fade-out / rise transition.
-- `ScrollManager` still scrolls to a hash after a route change, or to the top
-  for a fresh page (back/forward is left to the browser). Nothing links to an
-  anchor any more.
+- Scrolling on page changes: `TransitionLink` scrolls to the top (or the
+  hash) itself before the "after" snapshot; plain links and back/forward are
+  left to Next.js, which does the same and restores positions.
 - `html { scroll-behavior: smooth }` (auto under reduced motion)
 
 ### Routing, dark default and transitions
 
-- `react-router-dom` v7, `BrowserRouter useTransitions={false}` (state updates
-  must commit synchronously inside a view transition). Routes: `/`, `/contact`,
-  anything else redirects home. **The host must serve `index.html` for unknown
-  paths** (Vercel / Netlify / Cloudflare do; GitHub Pages does not).
-- The theme is resolved before first paint by a small script in `index.html`
-  (saved `theme-choice`, else the system preference) so there's no flash;
-  `App.tsx` starts from that class, follows system changes while there is no
-  saved choice, and only saves on a toggle click.
+- Next.js App Router. Routes: `/`, `/about`, `/portfolio`, `/contact`, all
+  static HTML at build time, so the text is readable without JavaScript;
+  anything else redirects home (`not-found.tsx`).
+- The theme is resolved before first paint by a small inline script in
+  `app/layout.tsx` (saved `theme-choice`, else the system preference) so
+  there's no flash; `useTheme` starts from that class in the browser (null
+  while prerendering; nothing renders it), follows system changes while there
+  is no saved choice, and only saves on a toggle click.
 - `TransitionLink` wraps `Link` and uses the View Transitions API for page
   changes (same-page hash links, modified clicks, reduced motion and browsers
   without the API fall through to a plain `Link`). To `/contact`: the old page
@@ -748,6 +756,30 @@ _Status: **A picked and shipped** (take two) — airy wordmark, no red period
     from summer 2027". The meta and social descriptions say the same and call
     me a freelance fullstack developer, so both show in link previews. The site email stays as it is; the CV moves to
     the same address.
+
+61. **Next.js instead of Vite.** The site was a client-only SPA: the HTML was
+    an empty `<div id="root">`, so AI tools and crawlers that don't run
+    JavaScript saw only the meta tags. Now it is Next.js 16 (App Router) and
+    every page is prerendered to static HTML; the look and behaviour are the
+    same. Prerendering the Vite build or React Router's framework mode would
+    also have fixed it; Next.js was picked because it is what I build client
+    work in. React Router is gone: `usePathname`/`useRouter` and `next/link`.
+    `TransitionLink` can no longer `flushSync` the navigation, since Next.js
+    commits a route inside a React transition, so the View Transition's
+    callback is async and waits for the new pathname to commit
+    (`lib/navigation.ts`, reported by `SiteShell`, 3s fallback) before it
+    scrolls and the "after" snapshot is taken. Each page sets its own title
+    through `metadata` instead of `useDocumentTitle`; the description, social
+    tags, icons and theme script moved from `index.html` to `app/layout.tsx`.
+    The Google Fonts `@import` was dropped by Next's CSS build, so the fonts
+    now come from `next/font` (variables on `<html>`, `@theme` points to
+    them; `CodeRain` reads `--font-geist-mono` for its canvas). Project
+    screenshots go through `next/image` (resized per screen, blurred
+    placeholder). `vercel.json`'s SPA rewrite is gone; Vercel detects Next.js.
+    Checked in Chromium, light and dark: page transitions on every nav link,
+    scroll to top, back button, theme toggle and reload, no hydration errors,
+    unknown addresses land on `/`, and the About text is there with
+    JavaScript turned off.
 
 ---
 

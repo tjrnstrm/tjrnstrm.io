@@ -5,9 +5,10 @@ sends straight to my inbox. Live at [tjrnstrm.io](https://tjrnstrm.io).
 
 ## Stack
 
-- **React 19** + **TypeScript**, built with **Vite**
+- **Next.js 16** (App Router), every page prerendered to static HTML
+- **React 19** + **TypeScript**
 - **Tailwind CSS v4**
-- **React Router v7**, animated page changes via the View Transitions API
+- Animated page changes via the View Transitions API
 - **[cuelume](https://github.com/Danilaa1/cuelume)** for synthesized interaction sounds
 - Hosted on **Vercel**; the contact form sends through **Formspree**
 
@@ -15,8 +16,18 @@ sends straight to my inbox. Live at [tjrnstrm.io](https://tjrnstrm.io).
 
 - **/** — hero, name, status
 - **/about** — bio, skills, experience and education
+- **/portfolio** — client work, one project per row
 - **/contact** — a multi-step project brief that sends on submit, with a
   confirmation dialog on success
+
+## Development
+
+```sh
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm start       # serve the production build
+```
 
 ## Notes
 

@@ -3,12 +3,9 @@ import { ContactCta } from '../components/portfolio/ContactCta';
 import { ProjectShowcase } from '../components/portfolio/ProjectShowcase';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { clientProjects } from '../data/projects';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { PAGE_HEADING } from '../lib/type';
 
 export function PortfolioPage() {
-  useDocumentTitle('Portfolio · Alexander Tjernström');
-
   return (
     // Pulled up under the navbar, like the About page.
     <div

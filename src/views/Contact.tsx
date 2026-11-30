@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, type SubmitEvent } from 'react';
 import { BriefForm } from '../components/contact/BriefForm';
 import { BriefSent } from '../components/contact/BriefSent';
@@ -6,7 +8,6 @@ import { PitchPanel } from '../components/contact/PitchPanel';
 import { ServicesList } from '../components/contact/ServicesList';
 import { Footer } from '../components/layout/Footer';
 import { STEPS } from '../data/brief';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import {
   INITIAL_BRIEF,
   mailtoHref,
@@ -20,8 +21,6 @@ import { sendBrief } from '../lib/sendBrief';
 import { playSound } from '../lib/sound';
 
 export function Contact() {
-  useDocumentTitle('Tell me what to build · Alexander Tjernström');
-
   const [brief, setBrief] = useState<Brief>(INITIAL_BRIEF);
   const [done, setDone] = useState(false);
   const [dismissed, setDismissed] = useState(false);

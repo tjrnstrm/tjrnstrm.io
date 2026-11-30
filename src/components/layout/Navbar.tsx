@@ -1,5 +1,7 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { Ref } from "react";
-import { useLocation } from "react-router-dom";
 import { playSound } from "../../lib/sound";
 import { CtaPill } from "../ui/CtaPill";
 import { TransitionLink } from "../ui/TransitionLink";
@@ -13,7 +15,7 @@ type NavbarProps = {
 
 /** Picks the navbar for the current page. */
 export function Navbar(props: NavbarProps) {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   return pathname === "/contact" ? (
     <ContactNav key="contact" {...props} />
   ) : (

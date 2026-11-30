@@ -1,10 +1,7 @@
 import { About } from '../components/about/About';
 import { Footer } from '../components/layout/Footer';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export function AboutPage() {
-  useDocumentTitle('About · Alexander Tjernström');
-
   return (
     // Pulled up under the navbar, like the contact page.
     <div

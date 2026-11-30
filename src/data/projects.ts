@@ -4,6 +4,7 @@ import creekroadShot from "../assets/creekroad.jpg";
 import scentiqueShot from "../assets/scentique.jpg";
 import barberShot from "../assets/barberbydavid.jpg";
 import hyrulePv from "../assets/HyruleCompendium.jpg";
+import type { StaticImageData } from "next/image";
 
 export type Project = {
   name: string;
@@ -12,7 +13,7 @@ export type Project = {
   description: string;
   url: string;
   display: string;
-  image?: string;
+  image?: StaticImageData;
   tags?: string[];
   /** The year it was handed over to the client, who runs it since. */
   handedOver?: number;

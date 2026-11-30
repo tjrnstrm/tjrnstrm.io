@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { MdArrowOutward } from 'react-icons/md';
 import type { Project } from '../../data/projects';
 
@@ -27,10 +28,11 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
               }`}
             >
               {p.image ? (
-                <img
+                <Image
                   src={p.image}
                   alt=""
-                  loading="lazy"
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  placeholder="blur"
                   className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.015] motion-reduce:transition-none"
                 />
               ) : (
