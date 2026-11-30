@@ -9,11 +9,6 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
   return (
     <div className="flex flex-col gap-16 lg:gap-24">
       {projects.map((p, i) => {
-        const meta = [
-          p.what,
-          ...(p.tags ?? []),
-          p.handedOver && `Handed over ${p.handedOver}`,
-        ].filter(Boolean);
         const flip = i % 2 === 1;
 
         return (
@@ -31,19 +26,31 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                 flip ? 'lg:order-2' : ''
               }`}
             >
-              {p.image && (
+              {p.image ? (
                 <img
                   src={p.image}
                   alt=""
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.015] motion-reduce:transition-none"
                 />
+              ) : (
+                <div className="flex aspect-[16/10] w-full items-center justify-center bg-zinc-100 font-mono text-sm tracking-[0.03em] text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+                  {p.display}
+                </div>
               )}
             </a>
 
             <div className="flex flex-col gap-3.5 lg:col-span-5">
               <p className="font-mono text-[11px] tracking-[0.03em] text-zinc-600 dark:text-zinc-400">
-                {meta.join(' · ')}
+                {p.what}
+                {p.ongoing ? (
+                  <>
+                    {' · '}
+                    <span className="ongoing-shimmer">Ongoing</span>
+                  </>
+                ) : (
+                  p.handedOver && ` · Handed over ${p.handedOver}`
+                )}
               </p>
               <h2 className="font-headline text-3xl leading-[1.1] font-light tracking-[-0.01em] sm:text-[34px]">
                 {p.name}
@@ -51,6 +58,11 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
               <p className="max-w-[46ch] leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {p.description}
               </p>
+              {p.tags && p.tags.length > 0 && (
+                <p className="font-mono text-[11px] tracking-[0.03em] text-zinc-500">
+                  {p.tags.join(' · ')}
+                </p>
+              )}
               <a
                 href={p.url}
                 target="_blank"

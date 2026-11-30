@@ -593,3 +593,37 @@ form > .reveal:nth-child(n + 3) {
     stroke-dashoffset: 0;
   }
 }
+
+/* "Ongoing" on the Portfolio page: green text with a lighter band sweeping
+   across it every few seconds, so the project reads as still being worked on. */
+.ongoing-shimmer {
+  --shimmer-base: oklch(52.7% 0.154 150.069); /* green-700 */
+  --shimmer-light: oklch(72.3% 0.219 149.579); /* green-500 */
+  color: var(--shimmer-base);
+  background: linear-gradient(
+      100deg,
+      var(--shimmer-base) 35%,
+      var(--shimmer-light) 50%,
+      var(--shimmer-base) 65%
+    )
+    0 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ongoing-shimmer 6s ease-in-out infinite;
+}
+.dark .ongoing-shimmer {
+  --shimmer-base: oklch(79.2% 0.209 151.711); /* green-400 */
+  --shimmer-light: oklch(87.1% 0.15 154.449); /* green-300 */
+}
+@keyframes ongoing-shimmer {
+  0% { background-position: 100% 0; }
+  35%, 100% { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ongoing-shimmer {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

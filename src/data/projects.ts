@@ -1,3 +1,4 @@
+import slvkShot from "../assets/slvk.jpg";
 import esaShot from "../assets/esa-audio.jpg";
 import creekroadShot from "../assets/creekroad.jpg";
 import scentiqueShot from "../assets/scentique.jpg";
@@ -15,12 +16,25 @@ export type Project = {
   tags?: string[];
   /** The year it was handed over to the client, who runs it since. */
   handedOver?: number;
+  /** Still working with the client (hourly, no hand-over); shown as "Ongoing". */
+  ongoing?: boolean;
   placeholder?: boolean;
 };
 
 export const clientProjects: Project[] = [
   {
-    name: "ESA Audio Production",
+    name: "SLVK",
+    what: "Gyms and recovery studio",
+    description:
+      "Website for Solvik Sportsclub's gyms and their recovery studio (cryotherapy, red light and more), rebuilt from their earlier WIX site. Booking, payments and a credit system are in the works.",
+    url: "https://slvk.se",
+    display: "slvk.se",
+    image: slvkShot,
+    tags: ["Next.js"],
+    ongoing: true,
+  },
+  {
+    name: "ESA Sound Production",
     what: "Sound producer portfolio",
     description:
       "A dark, cinematic site for a game-audio producer, with a showreel, a portfolio of game credits and a background music player.",

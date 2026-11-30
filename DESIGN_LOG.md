@@ -722,6 +722,19 @@ _Status: **A picked and shipped** (take two) — airy wordmark, no red period
     themselves. Heavier than the home page wordmark on purpose: Sora at 200 turns
     to grey mush at 16px.
 
+59. **SLVK, and a calmer project card.** New client project first in the list:
+    SLVK (slvk.se, Solvik Sportsclub AB), gyms and a recovery studio, Next.js,
+    rebuilt from their WIX site, with booking, payments and credits under way.
+    I am their developer on an hourly basis, so there is no hand-over: a new
+    `ongoing` flag shows "Ongoing" instead of "Handed over" (picked over "In
+    progress", which reads as unfinished). ESA is now "ESA Sound Production".
+    Card order: top line is what it is plus the status ("Gyms and recovery
+    studio · Ongoing"), then name, description, the tech as a plain grey mono
+    line, and the link. "Ongoing" is green with a soft shimmer (a band a shade
+    lighter, every 6s, off under reduced motion); a pill, a dot and pills for
+    the tech were tried and dropped. Screenshot `slvk.jpg` at 1440×900 like the
+    others; a project without one shows a grey 16:10 box with its domain.
+
 ---
 
 ## Appendix — Cold Open full source
