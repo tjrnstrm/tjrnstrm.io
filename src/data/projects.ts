@@ -82,8 +82,8 @@ export const personalProjects: Project[] = [
     name: "Hyrule Compendium",
     description:
       "A searchable Breath of the Wild compendium built with vanilla JS. Heavy focus on custom styling and API integration.",
-    url: "https://github.com/tZandr/Hyrule-Compendium-App",
-    display: "github.com/tZandr",
+    url: "https://github.com/tjrnstrm/Hyrule-Compendium-App",
+    display: "github.com/tjrnstrm",
     image: hyrulePv,
     tags: ["JS", "CSS", "API"],
   },
@@ -91,8 +91,8 @@ export const personalProjects: Project[] = [
     name: "GymLog",
     description:
       "Workout tracker with exercise management, saved sessions, and an active training flow built with React, Express, and MongoDB.",
-    url: "https://github.com/tZandr/gymlog-app",
-    display: "github.com/tZandr",
+    url: "https://github.com/tjrnstrm/gymlog-app",
+    display: "github.com/tjrnstrm",
     tags: ["React", "TypeScript", "Express", "MongoDB"],
   },
 ];

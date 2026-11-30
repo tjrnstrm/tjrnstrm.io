@@ -25,10 +25,11 @@ export function AboutIntro() {
         much about whether the hover state feels right.
       </p>
       <p>
-        I've built and shipped production sites for real clients, and I'm
-        currently interning as a fullstack developer at Barrion, where we
-        build cybersecurity tools with an AI-assisted workflow. If something
-        on this page caught your attention, feel free to reach out!
+        I've built and shipped production sites for real clients, and interned
+        as a fullstack developer at Barrion this fall, building cybersecurity
+        tools with an AI-assisted workflow. I'm back there from December to
+        May, and open to junior roles from summer 2027. If something on this
+        page caught your attention, feel free to reach out!
       </p>
       <div className="flex flex-col gap-2.5 pt-2 font-mono text-[11px] text-zinc-600 dark:text-zinc-400 tracking-widest">
         <div className="flex gap-5">

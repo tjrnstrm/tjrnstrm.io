@@ -29,16 +29,22 @@ export type TimelineItem = {
 
 export const EXPERIENCE: TimelineItem[] = [
   {
-    title: 'Barrion · Fullstack Developer Intern',
-    period: 'Fall 2026 · 8 weeks',
+    title: 'Freelance · Web Developer',
+    period: 'Nov 2026 – Present',
     description:
-      'Fullstack work on an AI-driven security scanning platform: a TypeScript monorepo (Turborepo) with a Next.js frontend and Express and Hono services on PostgreSQL, Drizzle ORM and Google Cloud. AI-assisted development with Claude.',
+      'My own firm, building sites for small businesses. Ongoing developer for SLVK (Solvik Sportsclub) in Next.js, now adding booking, payments and credits.',
+  },
+  {
+    title: 'Barrion · Fullstack Developer Intern',
+    period: 'Aug – Oct 2026 · Returning Dec 2026 – May 2027',
+    description:
+      'Fullstack work on an AI-driven security scanning platform. Built an open API, an MCP server, credit wallets customers can split by use (one for the API, one for MCP), an admin panel and a new UI/UX across the product, all in daily use. TypeScript monorepo (Turborepo), Next.js, Express and Hono, PostgreSQL with Drizzle, Google Cloud. AI-assisted development with Claude.',
   },
 ];
 
 export const EDUCATION: TimelineItem[] = [
   {
-    title: 'IT-Högskolan · JavaScript Developer',
+    title: 'IT-Högskolan · Fullstack Developer (JavaScript)',
     period: '2025 – 2027 · Ongoing',
   },
   {

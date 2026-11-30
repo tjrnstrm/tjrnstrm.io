@@ -735,6 +735,20 @@ _Status: **A picked and shipped** (take two) — airy wordmark, no red period
     the tech were tried and dropped. Screenshot `slvk.jpg` at 1440×900 like the
     others; a project without one shows a grey 16:10 box with its domain.
 
+60. **About brought in line with the new CV.** Experience opens with
+    "Freelance · Web Developer" (Nov 2026 – Present, my own firm since then,
+    SLVK as the ongoing client). Barrion's period is "Aug – Oct 2026 ·
+    Returning Dec 2026 – May 2027" instead of "Fall 2026 · 8 weeks", and the
+    entry says what I built rather than only the stack: an open API, an MCP
+    server, credit wallets customers split by use, an admin panel and a new
+    UI/UX, all in daily use, with the stack after that in the same text (a
+    separate grey mono line for the stack was tried and dropped). IT-Högskolan is "Fullstack Developer (JavaScript)", the
+    programme's real name. The intro no longer says "currently interning"
+    (the internship paused in October) and ends with "open to junior roles
+    from summer 2027". The meta and social descriptions say the same and call
+    me a freelance fullstack developer, so both show in link previews. The site email stays as it is; the CV moves to
+    the same address.
+
 ---
 
 ## Appendix — Cold Open full source
